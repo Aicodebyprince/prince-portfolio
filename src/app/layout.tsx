@@ -1,5 +1,5 @@
 
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono, Sora } from 'next/font/google';
 import { SITE_URL } from '@/lib/site';
 import './globals.css';
@@ -9,6 +9,13 @@ import { TransitionProvider } from '@/context/transition-context';
 import TransitionScreen from '@/components/transition-screen';
 
 const BASE_URL = SITE_URL;
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#04060a',
+  colorScheme: 'dark',
+};
 
 // Self-hosted via next/font (no render-blocking Google Fonts request).
 // Variable names match the --font-body / --font-code custom properties

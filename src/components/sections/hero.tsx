@@ -67,6 +67,7 @@ const HeroSection = ({ onExploreClick }: { onExploreClick: (tab: string) => void
             <div className="hero2-aurora" aria-hidden="true" />
             <div className="hero2-grid" aria-hidden="true" />
             <div className="hero2-spotlight" aria-hidden="true" />
+            <div className="hero2-orbit" aria-hidden="true" />
 
             <div className="hero2-inner">
                 <div className="hero2-meta rise" style={{ '--rise-delay': '0ms' } as React.CSSProperties}>
@@ -96,6 +97,64 @@ const HeroSection = ({ onExploreClick }: { onExploreClick: (tab: string) => void
                         <p className="hero2-role rise" style={{ '--rise-delay': '380ms' } as React.CSSProperties}>
                             Backend systems. <em>Workflow automation.</em> Practical AI tools.
                         </p>
+
+                        {/*
+                          Mobile / tablet hero centrepiece (hidden on desktop, where the
+                          portrait leads): a glass "systems console" built only from
+                          Prince's real proof metrics — no portrait in the first
+                          phone viewport, per his direction.
+                        */}
+                        <div
+                            className="hero2-console rise"
+                            role="group"
+                            style={{ '--rise-delay': '460ms' } as React.CSSProperties}
+                            aria-label="Proof of work: workflow reduced from 8 hours to 1 hour, 13K plus realtime operations, 2 plus hackathon wins"
+                        >
+                            <div className="hero2-console-head" aria-hidden="true">
+                                <span className="hero2-console-title">
+                                    <span className="status-dot" />
+                                    WebTurnerAI · Systems
+                                </span>
+                                <span className="hero2-console-tag">Proof, not promises</span>
+                            </div>
+                            <div className="hero2-console-row">
+                                <div className="hero2-console-copy">
+                                    <span className="hero2-console-label">Workflow automated</span>
+                                    <span className="hero2-console-detail">UNIVIA internal process, scripted end to end</span>
+                                </div>
+                                <strong className="hero2-console-value">8h → 1h</strong>
+                                <span className="hero2-console-bar" aria-hidden="true">
+                                    <span style={{ '--bar-fill': '87.5%' } as React.CSSProperties} />
+                                </span>
+                            </div>
+                            <div className="hero2-console-row">
+                                <div className="hero2-console-copy">
+                                    <span className="hero2-console-label">Realtime operations</span>
+                                    <span className="hero2-console-detail">Auction platform under heavy read/write load</span>
+                                </div>
+                                <strong className="hero2-console-value">13K+</strong>
+                                <span className="hero2-console-bars" aria-hidden="true">
+                                    <i style={{ '--bar-h': '38%' } as React.CSSProperties} />
+                                    <i style={{ '--bar-h': '55%' } as React.CSSProperties} />
+                                    <i style={{ '--bar-h': '46%' } as React.CSSProperties} />
+                                    <i style={{ '--bar-h': '72%' } as React.CSSProperties} />
+                                    <i style={{ '--bar-h': '64%' } as React.CSSProperties} />
+                                    <i style={{ '--bar-h': '92%' } as React.CSSProperties} />
+                                    <i style={{ '--bar-h': '100%' } as React.CSSProperties} />
+                                </span>
+                            </div>
+                            <div className="hero2-console-row">
+                                <div className="hero2-console-copy">
+                                    <span className="hero2-console-label">Hackathon wins</span>
+                                    <span className="hero2-console-detail">Aura AI Task Manager &amp; practical AI workflows</span>
+                                </div>
+                                <strong className="hero2-console-value">2+</strong>
+                                <span className="hero2-console-spark" aria-hidden="true">✦ ✦</span>
+                            </div>
+                            <p className="hero2-console-foot" aria-hidden="true">
+                                Building useful systems, not empty demos.
+                            </p>
+                        </div>
 
                         <p className="hero2-lede rise" style={{ '--rise-delay': '460ms' } as React.CSSProperties}>
                             I build tools that cut manual work, improve visibility, and support
@@ -146,7 +205,7 @@ const HeroSection = ({ onExploreClick }: { onExploreClick: (tab: string) => void
                                 alt="Portrait of Prince Sherathiya, software engineer and founder of WebTurnerAI"
                                 width={520}
                                 height={650}
-                                sizes="(max-width: 900px) 78vw, 440px"
+                                sizes="(max-width: 900px) 1px, 440px"
                                 priority
                                 className="hero2-portrait"
                             />
