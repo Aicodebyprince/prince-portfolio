@@ -7,13 +7,14 @@ const Footer = () => {
     return (
         <footer className="py-14 px-6 border-t border-white/10 relative z-10">
             <div className="max-w-6xl mx-auto">
+                <div className="footer-wordmark" aria-hidden="true">Prince Sherathiya</div>
                 <div className="flex flex-col md:flex-row justify-between items-center gap-8">
                     {/* Brand block */}
                     <div className="flex items-center gap-4">
                         <div className="w-11 h-11 flex items-center justify-center flex-shrink-0">
                             <Image
                                 src="/logo.png"
-                                alt="Prince Sherathiya Logo"
+                                alt=""
                                 width={44}
                                 height={44}
                                 className="rounded-xl shadow-lg"
@@ -75,7 +76,7 @@ const Footer = () => {
                     {/* Copyright */}
                     <div className="text-center md:text-right">
                         <p className="text-gray-500 text-xs font-medium">
-                            © 2026 Prince Sherathiya. All rights reserved.
+                            © {new Date().getFullYear()} Prince Sherathiya. All rights reserved.
                         </p>
                         <p className="text-gray-600 text-[0.68rem] mt-1">
                             Backend systems · Automation · AI tools

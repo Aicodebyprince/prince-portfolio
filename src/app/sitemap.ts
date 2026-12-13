@@ -1,56 +1,29 @@
 import { MetadataRoute } from 'next';
-
-const BASE_URL = 'https://princesherathiya.com';
+import { SITE_URL } from '@/lib/site';
+import { projects, experiences } from '@/lib/data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: BASE_URL,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
-    {
-      url: `${BASE_URL}/resume`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/explore`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/project/aura-ai`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/project/ppt-automation`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/project/college-management-app`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/project/ecoreward`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/experience/univia-management-international`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
+  const staticRoutes: MetadataRoute.Sitemap = [
+    { url: SITE_URL, changeFrequency: 'monthly', priority: 1 },
+    { url: `${SITE_URL}/resume`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${SITE_URL}/explore`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${SITE_URL}/mithibai-journey`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE_URL}/rmc-journey`, changeFrequency: 'monthly', priority: 0.6 },
   ];
+
+  const projectRoutes: MetadataRoute.Sitemap = projects
+    .filter((project) => project.slug)
+    .map((project) => ({
+      url: `${SITE_URL}/project/${project.slug}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    }));
+
+  const experienceRoutes: MetadataRoute.Sitemap = experiences.map((experience) => ({
+    url: `${SITE_URL}/experience/${experience.slug}`,
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  }));
+
+  return [...staticRoutes, ...projectRoutes, ...experienceRoutes];
 }

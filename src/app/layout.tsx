@@ -1,12 +1,33 @@
 
 import type { Metadata } from 'next';
+import { Inter, JetBrains_Mono, Sora } from 'next/font/google';
+import { SITE_URL } from '@/lib/site';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import ScrollProgress from '@/components/scroll-progress';
 import { TransitionProvider } from '@/context/transition-context';
 import TransitionScreen from '@/components/transition-screen';
 
-const BASE_URL = 'https://princesherathiya.com';
+const BASE_URL = SITE_URL;
+
+// Self-hosted via next/font (no render-blocking Google Fonts request).
+// Variable names match the --font-body / --font-code custom properties
+// already referenced in globals.css, which were previously undefined.
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-body',
+  display: 'swap',
+});
+const sora = Sora({
+  subsets: ['latin'],
+  variable: '--font-display',
+  display: 'swap',
+});
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-code',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -52,9 +73,9 @@ export const metadata: Metadata = {
       'Backend systems, workflow automation, operational dashboards, and practical AI tools. Founder of WebTurnerAI.',
     images: [
       {
-        url: `${BASE_URL}/og-image.png`,
-        width: 1200,
-        height: 630,
+        url: `${BASE_URL}/p1.png`,
+        width: 1870,
+        height: 892,
         alt: 'Prince Sherathiya — Backend Engineer / Founder',
       },
     ],
@@ -64,7 +85,7 @@ export const metadata: Metadata = {
     title: 'Prince Sherathiya — Backend Engineer / Founder',
     description:
       'Backend systems, workflow automation, dashboards, and AI tools. Founder of WebTurnerAI.',
-    images: [`${BASE_URL}/og-image.png`],
+    images: [`${BASE_URL}/p1.png`],
     creator: '@princesherathiya',
   },
   alternates: {
@@ -82,7 +103,7 @@ export default function RootLayout({
     '@type': 'Person',
     name: 'Prince Sherathiya',
     url: BASE_URL,
-    image: `${BASE_URL}/images/Prince sherathiya.png`,
+    image: `${BASE_URL}/images/Prince%20sherathiya.png`,
     sameAs: [
       'https://www.linkedin.com/in/princesherathiya/',
       'https://github.com/Aicodebyprince',
@@ -91,7 +112,7 @@ export default function RootLayout({
     worksFor: {
       '@type': 'Organization',
       name: 'WebTurnerAI',
-      url: BASE_URL,
+      url: 'https://webturnerai.tech',
     },
     description:
       'Backend and full-stack engineer specializing in workflow automation, operational dashboards, and practical AI tools.',
@@ -108,25 +129,21 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className={`dark ${inter.variable} ${jetbrainsMono.variable} ${sora.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-        <link rel="canonical" href={BASE_URL} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body className="font-body text-white bg-black">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <TransitionProvider>
           <ScrollProgress />
           <TransitionScreen />
-          <main>{children}</main>
+          <main id="main-content">{children}</main>
           <Toaster />
         </TransitionProvider>
       </body>

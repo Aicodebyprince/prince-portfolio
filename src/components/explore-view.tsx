@@ -4,7 +4,7 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import dynamic from 'next/dynamic';
 import { Button } from './ui/button';
-import { ArrowLeft, Rss, LayoutTemplate, Code, Menu, GraduationCap, Briefcase, Swords, Layers, Puzzle } from 'lucide-react';
+import { ArrowLeft, Rss, LayoutTemplate, Code, Menu, GraduationCap, Briefcase, Swords, Layers } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Skeleton } from './ui/skeleton';
@@ -13,7 +13,6 @@ import { Skeleton } from './ui/skeleton';
 const AllProjectsSection = dynamic(() => import('./sections/explore/all-projects'));
 const AllExperiencesSection = dynamic(() => import('./sections/explore/all-experiences'));
 const JourneySectionExplore = dynamic(() => import('./sections/explore/journey'));
-const ProblemSolvingSection = dynamic(() => import('./sections/explore/problem-solving'));
 const HackathonsSection = dynamic(() => import('./sections/explore/hackathons'));
 const AllServicesSection = dynamic(() => import('./sections/explore/all-services'));
 const DesignSection = dynamic(() => import('./sections/explore/designs'));
@@ -126,7 +125,7 @@ const ExploreView = ({ initialTab = 'projects' }: ExploreViewProps) => {
       </nav>
 
       {/* Main Content */}
-      <main className="flex-grow overflow-y-auto relative pb-20 md:pb-0">
+      <div className="flex-grow overflow-y-auto relative pb-20 md:pb-0">
         <div className="absolute inset-0 bg-grid-pattern opacity-10 animate-pan"></div>
         
         {/* Mobile Back Button */}
@@ -142,7 +141,7 @@ const ExploreView = ({ initialTab = 'projects' }: ExploreViewProps) => {
             {renderContent()}
           </Suspense>
         </div>
-      </main>
+      </div>
 
       {/* Mobile Bottom Bar */}
        <div className="md:hidden fixed bottom-0 left-0 right-0 h-16 z-20 bg-black/70 backdrop-blur-lg border-t border-white/10">

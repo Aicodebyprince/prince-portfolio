@@ -32,7 +32,6 @@
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"/>
   <img src="https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS"/>
   <img src="https://img.shields.io/badge/Framer%20Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white" alt="Framer Motion"/>
-  <img src="https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Three.js"/>
   <img src="https://img.shields.io/badge/Resend-000000?style=for-the-badge&logo=resend&logoColor=white" alt="Resend"/>
   <img src="https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firebase"/>
   <img src="https://img.shields.io/badge/license-MIT-8B5CF6?style=for-the-badge" alt="License"/>
@@ -297,7 +296,6 @@ The portfolio also features case studies for **Codepilot**, **CMMI Navigator (PP
 ### 🎨 Visual & Animation
 - **3D card effects** via custom `card-3d.tsx` component
 - **Circular carousel** for project showcases
-- **Hyperspeed background** effect using Three.js postprocessing
 - **Custom transition screen** between page navigations
 - **Animated background** with gradient mesh and noise overlay
 - **Framer Motion** entrance animations for every section
@@ -337,15 +335,13 @@ The portfolio also features case studies for **Codepilot**, **CMMI Navigator (PP
 
 | Technology | Purpose |
 |------------|---------|
-| [Three.js](https://threejs.org/) | 3D rendering for hyperspeed background |
-| [postprocessing](https://github.com/pmndrs/postprocessing) | Three.js post-processing effects |
 | [Embla Carousel](https://www.embla-carousel.com/) | Lightweight, performant carousel with autoplay |
 
 ### Data & Backend
 
 | Technology | Purpose |
 |------------|---------|
-| [Firebase](https://firebase.google.com/) | Authentication, Firestore database |
+| [Firebase](https://firebase.google.com/) | Used by featured projects (not the portfolio itself) |
 | [Resend](https://resend.com/) | Server-side contact form email delivery |
 | [Recharts](https://recharts.org/) | SVG charts and data visualizations |
 
@@ -378,7 +374,7 @@ The portfolio also features case studies for **Codepilot**, **CMMI Navigator (PP
 | Service | Purpose |
 |---------|---------|
 | [Vercel](https://vercel.com/) | Hosting, CI/CD, serverless functions |
-| Custom domain | `princesherathiya.com` |
+| Custom domain | `princesherathiya.com` (planned — set `NEXT_PUBLIC_SITE_URL` once it is connected and serving the site; until then canonical/OG/sitemap use the live Vercel URL) |
 
 <br/>
 
@@ -482,6 +478,8 @@ prince-portfolio/
 │   │   ├── project/[slug]/page.tsx        # Dynamic project case study pages
 │   │   ├── experience/[slug]/page.tsx     # Dynamic experience detail pages
 │   │   ├── resume/page.tsx                # Live resume page
+│   │   ├── mithibai-journey/page.tsx          # Mithibai College (MSc) journey page
+│   │   ├── rmc-journey/page.tsx               # RMC College (BSc IT) journey page
 │   │   ├── sitemap.ts                     # Auto-generated sitemap
 │   │   └── robots.ts                      # Auto-generated robots.txt
 │   │
@@ -502,7 +500,6 @@ prince-portfolio/
 │   │   ├── explore-view.tsx               # Tabbed explorer view
 │   │   ├── card-3d.tsx                    # 3D tilt card effect component
 │   │   ├── circular-carousel.tsx          # Circular project carousel
-│   │   ├── hyperspeed.tsx                 # Three.js hyperspeed background
 │   │   ├── animated-background.tsx        # Animated gradient background
 │   │   ├── section-wrapper.tsx            # Reusable section layout wrapper
 │   │   ├── icons.tsx                      # Custom icon components
@@ -520,7 +517,7 @@ prince-portfolio/
 ├── next.config.ts                         # Next.js config (image domains, TS/Eslint build settings)
 ├── tailwind.config.ts                     # Tailwind theme (colors, fonts, animations)
 ├── tsconfig.json                          # TypeScript configuration
-├── postcss.config.js                      # PostCSS config for Tailwind
+├── postcss.config.mjs                     # PostCSS config for Tailwind
 ├── package.json                           # Dependencies and scripts
 ├── .env.example                           # Environment variable template
 └── .gitignore                             # Git ignore rules
@@ -666,7 +663,6 @@ The build generates:
 - [x] Dynamic experience detail pages
 - [x] Tabbed explorer page
 - [x] Live resume page
-- [x] Three.js hyperspeed background
 - [x] 3D card tilt effect
 - [x] Circular project carousel
 - [x] Page transition animations

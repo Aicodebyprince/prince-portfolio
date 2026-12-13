@@ -8,7 +8,7 @@ interface SectionWrapperProps {
   children: React.ReactNode;
   id: string;
   className?: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 const SectionWrapper = ({ children, id, className, ...props }: SectionWrapperProps) => {
@@ -29,15 +29,10 @@ const SectionWrapper = ({ children, id, className, ...props }: SectionWrapperPro
       }
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
+    const el = sectionRef.current;
+    if (el) observer.observe(el);
 
-    return () => {
-      if (sectionRef.current) {
-        observer.disconnect();
-      }
-    };
+    return () => observer.disconnect();
   }, []);
 
   const childrenWithProps = Children.map(children, child => {

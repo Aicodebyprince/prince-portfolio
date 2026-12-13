@@ -51,11 +51,11 @@ const AllProjectsSection = () => {
                             </div>
                             <div className="flex flex-col sm:flex-row items-center justify-between mt-auto pt-4 border-t border-white/10 gap-3">
                                 {project.slug ? (
-                                    <Link href={`/project/${project.slug}`} passHref className="w-full sm:w-auto">
-                                        <Button variant="outline" size="sm" className="w-full border-accent text-accent hover:bg-accent hover:text-white transition-all group-hover:shadow-accent">
-                                            View Case Study <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                                        </Button>
-                                    </Link>
+                                    <Button asChild variant="outline" size="sm" className="w-full sm:w-auto border-accent text-accent hover:bg-accent hover:text-white transition-all group-hover:shadow-accent">
+                                        <Link href={`/project/${project.slug}`} aria-label={`View case study: ${project.title}`}>
+                                            View Case Study <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                                        </Link>
+                                    </Button>
                                 ) : (
                                     <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
                                         <Button variant="link" size="sm" className="w-full text-gray-300 hover:text-white p-0">

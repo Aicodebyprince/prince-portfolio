@@ -23,12 +23,12 @@ export default function ExperiencePage() {
             <AnimatedBackground />
             <div className="relative z-10 p-4 md:p-12">
                 <div className="max-w-4xl mx-auto">
-                    <Link href="/explore?tab=experience" passHref>
-                        <Button variant="ghost" className="mb-8 hover:bg-white/10">
-                            <ArrowLeft className="w-5 h-5 mr-2" />
+                    <Button asChild variant="ghost" className="mb-8 hover:bg-white/10">
+                        <Link href="/explore?tab=experience">
+                            <ArrowLeft className="w-5 h-5 mr-2" aria-hidden="true" />
                             Back to Explore
-                        </Button>
-                    </Link>
+                        </Link>
+                    </Button>
 
                     <header className="mb-12 text-center">
                         <h1 className="text-4xl md:text-5xl font-bold tracking-tighter mb-2 gradient-text">{experience.role}</h1>

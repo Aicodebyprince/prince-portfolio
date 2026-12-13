@@ -76,7 +76,7 @@ const renderBlock = (block: CaseStudyBlock, index: number) => {
                 3: 'text-xl font-bold gradient-text mb-4 mt-8',
                 4: 'text-lg font-semibold text-gray-200 mb-3 mt-6',
             };
-            const Tag = `h${block.level}` as keyof JSX.IntrinsicElements;
+            const Tag = `h${block.level}` as 'h2' | 'h3' | 'h4';
             return (
                 <Tag key={index} className={headingClasses[block.level]}>
                    {Icon && <Icon className="w-5 h-5" />} {block.text}

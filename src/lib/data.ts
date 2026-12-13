@@ -1,6 +1,6 @@
 
 
-import { GraduationCap, School, Code, Layers, Paintbrush, Puzzle, UserPlus, MessageSquare, Bot, Eye, Users, Shield, User, Workflow, CheckCircle, Target, Lightbulb, Package, AlertTriangle, ImageIcon, Sparkles, FileQuestion, BadgeCheck, BookOpen, GitBranch, FileText, Landmark, Banknote, HelpingHand, Leaf, BrainCircuit, Wrench, Smartphone } from 'lucide-react';
+import { GraduationCap, School, Code, Layers, Bot, Eye, Users, Shield, User, Workflow, CheckCircle, Target, Lightbulb, AlertTriangle, Sparkles, FileQuestion, BadgeCheck, BookOpen, FileText, Banknote } from 'lucide-react';
 import React from 'react';
 
 export type Screenshot = {
@@ -583,7 +583,7 @@ type JourneyItem = {
     college: string;
     degree: string;
     period: string;
-    icon: React.ReactElement;
+    icon: React.ReactElement<{ size?: string | number }>;
     description: string;
     path: string;
     highlights: JourneyHighlight[];

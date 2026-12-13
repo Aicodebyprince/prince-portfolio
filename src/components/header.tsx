@@ -8,6 +8,7 @@ import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle, SheetDescrip
 import { Menu, X } from "lucide-react";
 import { useActiveSection } from "@/hooks/use-active-section";
 import Image from "next/image";
+import Link from "next/link";
 
 const SECTION_IDS = ["home", "about", "skills", "services", "projects", "experience", "journey", "contact"];
 
@@ -41,7 +42,7 @@ const Header = () => {
         e.preventDefault();
         const element = document.getElementById(targetId);
         if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
+            element.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         }
         setClickedSection(targetId);
         clearClickOverride();
@@ -69,30 +70,29 @@ const Header = () => {
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2">
                 <div className="flex items-center justify-between">
-                    <a
+                    <Link
                         href="/#home"
                         onClick={(e) => handleSmoothScroll(e, 'home')}
                         className="flex items-center space-x-2.5 cursor-pointer group"
                         aria-label="Prince Sherathiya — go to home"
                     >
                         <div className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center transform transition-transform duration-300 group-hover:scale-105">
-                            <Image src="/logo.png" alt="WebTurnerAI logo" width={40} height={40} className="rounded-lg shadow-lg" />
+                            <Image src="/logo.png" alt="" width={40} height={40} className="rounded-lg shadow-lg" />
                         </div>
                         <div>
                             <div className="font-bold text-base sm:text-lg leading-tight gradient-text">Prince Sherathiya</div>
                             <div className="text-[10px] text-gray-400 mono">Software Engineer</div>
                         </div>
-                    </a>
+                    </Link>
 
                     {/* Desktop Navigation */}
-                    <div className="hidden md:flex items-center space-x-1 bg-white/5 backdrop-blur-sm p-1 rounded-full border border-white/10" role="menubar">
+                    <div className="hidden md:flex items-center space-x-1 bg-white/5 backdrop-blur-sm p-1 rounded-full border border-white/10">
                         {navLinks.map(link => (
                             <a
                                 key={link.href}
                                 href={`/#${link.href}`}
                                 onClick={(e) => handleSmoothScroll(e, link.href)}
-                                role="menuitem"
-                                aria-current={displayActive === link.href ? 'page' : undefined}
+                                aria-current={displayActive === link.href ? 'location' : undefined}
                                 className={cn(
                                     "nav-link text-[13px] font-medium transition-all duration-200 cursor-pointer px-3.5 py-1.5 rounded-full",
                                     displayActive === link.href
@@ -139,7 +139,7 @@ const Header = () => {
                                             key={link.href}
                                             href={`/#${link.href}`}
                                             onClick={(e) => handleSmoothScroll(e, link.href)}
-                                            aria-current={displayActive === link.href ? 'page' : undefined}
+                                            aria-current={displayActive === link.href ? 'location' : undefined}
                                             className={cn(
                                                 "text-3xl font-semibold transition-all duration-300 ease-in-out opacity-0",
                                                 displayActive === link.href ? "gradient-text" : "hover:gradient-text",

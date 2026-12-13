@@ -132,7 +132,7 @@ const ServicesContent = ({ isVisible, onExploreClick }: { isVisible?: boolean; o
                                     </p>
 
                                     <span className="block text-[0.66rem] font-[850] uppercase tracking-[0.14em] text-[var(--wt-muted)] mb-3">
-                                        What's included
+                                        What&apos;s included
                                     </span>
                                     <ul className="space-y-2.5">
                                         {selectedService.features.map((feature, i) => (

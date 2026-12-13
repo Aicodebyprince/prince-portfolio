@@ -113,8 +113,9 @@ const ContactContent = ({ isVisible }: { isVisible?: boolean }) => {
                                         <span className="contact-info-label">{item.label}</span>
                                         <a
                                             href={item.link}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
+                                            {...(item.link.startsWith('mailto:')
+                                                ? {}
+                                                : { target: '_blank', rel: 'noopener noreferrer' })}
                                             className="contact-info-value"
                                         >
                                             {item.value}
@@ -183,6 +184,7 @@ const ContactContent = ({ isVisible }: { isVisible?: boolean }) => {
                                         type="text"
                                         name="name"
                                         required
+                                        maxLength={100}
                                         autoComplete="name"
                                         className="form-input w-full rounded-xl text-white text-sm"
                                         disabled={status === 'sending'}
@@ -200,6 +202,7 @@ const ContactContent = ({ isVisible }: { isVisible?: boolean }) => {
                                         type="email"
                                         name="email"
                                         required
+                                        maxLength={254}
                                         autoComplete="email"
                                         className="form-input w-full rounded-xl text-white text-sm"
                                         disabled={status === 'sending'}
@@ -243,6 +246,8 @@ const ContactContent = ({ isVisible }: { isVisible?: boolean }) => {
                                     rows={4}
                                     name="message"
                                     required
+                                    maxLength={5000}
+                                    minLength={10}
                                     placeholder="Describe what you're building and where you need help..."
                                     className="form-input w-full rounded-xl resize-none text-white text-sm"
                                     disabled={status === 'sending'}

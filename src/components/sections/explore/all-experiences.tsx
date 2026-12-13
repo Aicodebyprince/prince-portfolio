@@ -42,14 +42,11 @@ const AllExperiencesSection = () => {
                         </div>
 
                         <div className="mt-6 flex justify-end">
-                            <Link href={`/experience/${exp.slug}`} passHref>
-                                <Button 
-                                    variant="outline" 
-                                    className="border-accent text-accent hover:bg-accent hover:text-white group-hover:shadow-accent transition-all duration-300"
-                                >
-                                    Deep Dive <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                            <Button asChild variant="outline" className="border-accent text-accent hover:bg-accent hover:text-white group-hover:shadow-accent transition-all duration-300">
+                                    <Link href={`/experience/${exp.slug}`} aria-label={`Deep dive: ${exp.role} at ${exp.company}`}>
+                                        Deep Dive <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                                    </Link>
                                 </Button>
-                            </Link>
                         </div>
                     </div>
                 ))}

@@ -13,7 +13,6 @@ export const useActiveSection = (sectionIds: string[]) => {
     if (intersectingMap.current.size === 0) return;
 
     // Sort by scroll position (top of element) to pick the topmost visible section
-    const scrollY = window.scrollY;
     let bestId = sectionIds[0];
     let bestScore = -Infinity;
 
@@ -62,6 +61,7 @@ export const useActiveSection = (sectionIds: string[]) => {
     );
 
     const currentObserver = observerRef.current;
+    const currentIntersectingMap = intersectingMap.current;
 
     sectionIds.forEach((id) => {
       const element = document.getElementById(id);
@@ -79,7 +79,7 @@ export const useActiveSection = (sectionIds: string[]) => {
     return () => {
       window.removeEventListener('scroll', handleScroll);
       currentObserver.disconnect();
-      intersectingMap.current.clear();
+      currentIntersectingMap.clear();
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sectionIds.join(',')]);

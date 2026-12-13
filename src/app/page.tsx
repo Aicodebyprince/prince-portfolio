@@ -24,7 +24,7 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      <main className="flex-grow relative z-10">
+      <div className="flex-grow relative z-10">
         <HeroSection onExploreClick={handleExploreClick} />
         <AboutSection />
         <SkillsSection />
@@ -33,7 +33,7 @@ export default function Home() {
         <ExperienceSection onExploreClick={() => handleExploreClick('experience')} />
         <JourneySection onExploreClick={() => handleExploreClick('journey')} />
         <ContactSection />
-      </main>
+      </div>
       <Footer />
     </div>
   );

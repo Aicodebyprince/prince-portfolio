@@ -18,7 +18,7 @@ const BlogSection = () => {
                 <Construction className="w-16 h-16 md:w-24 md:h-24 text-accent mb-8" />
                 <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Content Under Construction</h2>
                 <p className="text-gray-400 max-w-md text-center">
-                    I'm currently working on some exciting articles and tutorials. Check back soon for updates!
+                    I&apos;m currently working on some exciting articles and tutorials. Check back soon for updates!
                 </p>
             </div>
         </section>
