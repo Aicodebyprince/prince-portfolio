@@ -1,14 +1,14 @@
-
 "use client";
 
 import React, { useEffect, useRef } from 'react';
 import { Button } from '../ui/button';
 import Link from 'next/link';
 import Image from 'next/image';
+import { ArrowDown, ArrowUpRight, Sparkles } from 'lucide-react';
 
 const HERO_PROOF = [
     {
-        value: '8h -> 1h',
+        value: '8h → 1h',
         label: 'Workflow reduced',
         detail: 'UNIVIA internal process automated with scripting and macros.',
     },
@@ -24,140 +24,176 @@ const HERO_PROOF = [
     },
 ];
 
-const HeroSection = ({ onExploreClick }: { onExploreClick: (tab: string) => void; }) => {
+const MARQUEE_ITEMS = [
+    'Backend Systems',
+    'Workflow Automation',
+    'Practical AI Tools',
+    'Operational Dashboards',
+    'REST APIs',
+    'WebTurnerAI',
+];
+
+const HeroSection = ({ onExploreClick }: { onExploreClick: (tab: string) => void }) => {
     const sectionRef = useRef<HTMLElement>(null);
 
     useEffect(() => {
-        const currentSectionRef = sectionRef.current;
-
-        const handleMouseMove = (e: MouseEvent) => {
-            const currentTarget = e.currentTarget as HTMLElement;
-            if (currentTarget) {
-                const rect = currentTarget.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-
-                currentTarget.style.setProperty("--mouse-x", `${x}px`);
-                currentTarget.style.setProperty("--mouse-y", `${y}px`);
-            }
-        };
-
-        if (currentSectionRef) {
-            currentSectionRef.addEventListener("mousemove", handleMouseMove as EventListener);
+        // Skip the pointer spotlight for touch devices and reduced motion.
+        if (
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+            window.matchMedia('(pointer: coarse)').matches
+        ) {
+            return;
         }
-
+        const el = sectionRef.current;
+        if (!el) return;
+        let frame = 0;
+        const handleMouseMove = (e: MouseEvent) => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(() => {
+                const rect = el.getBoundingClientRect();
+                el.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                el.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            });
+        };
+        el.addEventListener('mousemove', handleMouseMove);
         return () => {
-            if (currentSectionRef) {
-                currentSectionRef.removeEventListener("mousemove", handleMouseMove as EventListener);
-            }
+            cancelAnimationFrame(frame);
+            el.removeEventListener('mousemove', handleMouseMove);
         };
     }, []);
 
     return (
-        <section 
-            id="home" 
-            ref={sectionRef} 
-            className="hero-spotlight min-h-screen flex items-center px-4 sm:px-6 py-24 md:py-28 relative overflow-hidden section-fade visible"
-        >
-            <div className="hero-mesh" />
-            <div className="hero-noise" />
-            
-            <div className="max-w-7xl mx-auto relative z-10 w-full">
-                <div className="hero-layout">
-                    <div className="hero-copy">
-                        <div className="hero-kicker">
-                            <span className="status-dot" />
-                            Backend systems | Automation | Practical AI
-                        </div>
+        <section id="home" ref={sectionRef} className="hero2">
+            <div className="hero2-aurora" aria-hidden="true" />
+            <div className="hero2-grid" aria-hidden="true" />
+            <div className="hero2-spotlight" aria-hidden="true" />
 
-                        <h1 className="hero-title">
-                            <span>Backend systems.</span>
-                            <span>Workflow automation.</span>
-                            <span>Practical AI tools.</span>
-                        </h1>
+            <div className="hero2-inner">
+                <div className="hero2-meta rise" style={{ '--rise-delay': '0ms' } as React.CSSProperties}>
+                    <span className="hero2-availability">
+                        <span className="status-dot" aria-hidden="true" />
+                        Open to backend roles &amp; project collaborations
+                    </span>
+                    <span className="hero2-meta-right">Software Engineer · Founder @ WebTurnerAI</span>
+                </div>
 
-                        <p className="hero-lede">
-                            <span>Prince Sherathiya</span> is a software engineer and WebTurnerAI founder building tools that cut manual work, improve visibility, and support real operations.
+                <div className="hero2-layout">
+                    <div className="hero2-copy">
+                        <p className="hero2-eyebrow rise" style={{ '--rise-delay': '80ms' } as React.CSSProperties}>
+                            <Sparkles className="w-4 h-4" aria-hidden="true" />
+                            Backend systems · Automation · Practical AI
                         </p>
 
-                        <div className="hero-actions">
-                            <Button onClick={() => onExploreClick('projects')} className="btn-primary px-6 py-4 md:px-8 md:py-5 rounded-xl font-bold text-sm md:text-base relative overflow-hidden">
-                                <span className="relative z-10">View Work</span>
+                        <h1 className="hero2-name">
+                            <span className="hero2-name-solid rise" style={{ '--rise-delay': '160ms' } as React.CSSProperties}>
+                                Prince
+                            </span>
+                            <span className="hero2-name-outline rise" style={{ '--rise-delay': '260ms' } as React.CSSProperties}>
+                                Sherathiya
+                            </span>
+                        </h1>
+
+                        <p className="hero2-role rise" style={{ '--rise-delay': '380ms' } as React.CSSProperties}>
+                            Backend systems. <em>Workflow automation.</em> Practical AI tools.
+                        </p>
+
+                        <p className="hero2-lede rise" style={{ '--rise-delay': '460ms' } as React.CSSProperties}>
+                            I build tools that cut manual work, improve visibility, and support
+                            real operations — from an 8-hour process reduced to 1 hour, to
+                            hackathon-winning AI systems people actually use.
+                        </p>
+
+                        <div className="hero2-actions rise" style={{ '--rise-delay': '560ms' } as React.CSSProperties}>
+                            <Button
+                                onClick={() => onExploreClick('projects')}
+                                className="btn-primary hero2-cta px-7 py-4 rounded-full font-bold text-sm md:text-base"
+                            >
+                                View Work
+                                <ArrowDown className="w-4 h-4 ml-2" aria-hidden="true" />
                             </Button>
-                            <Link href="/resume" passHref>
-                                <Button className="btn-solve px-6 py-4 md:px-8 md:py-5 rounded-xl font-bold text-sm md:text-base relative overflow-hidden">
-                                    <span className="relative z-10">Live Resume</span>
-                                </Button>
+                            <Button
+                                asChild
+                                className="btn-solve hero2-cta px-7 py-4 rounded-full font-bold text-sm md:text-base"
+                            >
+                                <Link href="#contact">
+                                    Start a Project
+                                    <ArrowUpRight className="w-4 h-4 ml-2" aria-hidden="true" />
+                                </Link>
+                            </Button>
+                            <Link href="/resume" className="hero2-resume-link">
+                                Live Resume
+                                <span aria-hidden="true">↗</span>
                             </Link>
-                            <Button onClick={() => onExploreClick('experience')} className="btn-quiet px-6 py-4 md:px-8 md:py-5 rounded-xl font-bold text-sm md:text-base">
-                                Experience
-                            </Button>
                         </div>
 
-                        <div className="hero-proof-rack">
-                            {HERO_PROOF.map(item => (
-                                <div className="hero-proof-item" key={item.label}>
-                                    <strong>{item.value}</strong>
-                                    <span>{item.label}</span>
+                        <dl className="hero2-proof rise" style={{ '--rise-delay': '680ms' } as React.CSSProperties}>
+                            {HERO_PROOF.map((item) => (
+                                <div className="hero2-proof-item" key={item.label}>
+                                    <dt>
+                                        <strong>{item.value}</strong>
+                                        <span>{item.label}</span>
+                                    </dt>
+                                    <dd>{item.detail}</dd>
                                 </div>
                             ))}
-                        </div>
+                        </dl>
                     </div>
 
-                    <div className="hero-visual" aria-label="Prince Sherathiya profile visual">
-                        <div className="hero-visual-orbit" />
-                        <div className="hero-visual-beam" />
-                        <div className="hero-visual-topline">
-                            <span>Founder @ WebTurnerAI</span>
-                            <span>Open to backend roles</span>
-                        </div>
-
-                        <div className="system-portrait-wrap">
-                            <div className="system-halo halo-outer" />
-                            <div className="system-halo halo-middle" />
-                            <div className="system-halo halo-inner" />
-                            <div className="system-scan" />
-                            <div className="system-grid" />
-
-                            <div className="system-portrait-shell">
-                                <div className="system-portrait-glow" />
-                                <div className="system-portrait-frame">
-                                    <Image
-                                        src="/images/Prince sherathiya.png"
-                                        alt="Prince Sherathiya"
-                                        width={520}
-                                        height={650}
-                                        priority
-                                        className="system-portrait-image"
-                                    />
-                                </div>
-                            </div>
-
-                            <div className="system-node node-one">
-                                <span>Automation</span>
-                                <small>workflow-first</small>
-                            </div>
-                            <div className="system-node node-two">
-                                <span>Backend</span>
-                                <small>systems focus</small>
-                            </div>
-                            <div className="system-node node-three">
-                                <span>AI Tools</span>
-                                <small>practical use</small>
+                    <div className="hero2-visual rise" style={{ '--rise-delay': '420ms' } as React.CSSProperties}>
+                        <div className="hero2-portrait-frame">
+                            <Image
+                                src="/images/Prince sherathiya.png"
+                                alt="Portrait of Prince Sherathiya, software engineer and founder of WebTurnerAI"
+                                width={520}
+                                height={650}
+                                sizes="(max-width: 900px) 78vw, 440px"
+                                priority
+                                className="hero2-portrait"
+                            />
+                            <div className="hero2-portrait-shade" aria-hidden="true" />
+                            <div className="hero2-portrait-caption">
+                                <span>Founder @ WebTurnerAI</span>
+                                <strong>Building useful systems, not empty demos.</strong>
                             </div>
                         </div>
 
-                        <div className="hero-system-panel">
-                            <div>
-                                <span>Current focus</span>
-                                <strong>Backend, automation, dashboards, AI systems</strong>
-                            </div>
-                            <div>
-                                <span>Business side</span>
-                                <strong>WebTurnerAI for real operations</strong>
-                            </div>
+                        <div className="hero2-badge" aria-hidden="true">
+                            <svg viewBox="0 0 120 120" className="hero2-badge-ring">
+                                <defs>
+                                    <path id="hero2-circle" d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+                                </defs>
+                                <text>
+                                    <textPath href="#hero2-circle">
+                                        PRINCE SHERATHIYA · WEBTURNERAI · EST. BUILD ·
+                                    </textPath>
+                                </text>
+                            </svg>
+                            <span className="hero2-badge-core">PS</span>
+                        </div>
+
+                        <div className="hero2-chip hero2-chip-one" aria-hidden="true">
+                            <strong>8h → 1h</strong>
+                            <span>workflow automated</span>
+                        </div>
+                        <div className="hero2-chip hero2-chip-two" aria-hidden="true">
+                            <strong>13K+</strong>
+                            <span>realtime operations</span>
                         </div>
                     </div>
+                </div>
+            </div>
+
+            <div className="hero2-marquee" aria-hidden="true">
+                <div className="hero2-marquee-track">
+                    {[0, 1].map((copy) => (
+                        <span className="hero2-marquee-set" key={copy}>
+                            {MARQUEE_ITEMS.map((item) => (
+                                <span className="hero2-marquee-item" key={`${copy}-${item}`}>
+                                    {item} <i>✦</i>
+                                </span>
+                            ))}
+                        </span>
+                    ))}
                 </div>
             </div>
         </section>

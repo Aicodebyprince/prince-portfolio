@@ -65,7 +65,7 @@ const ResumePage = () => {
                     </section>
                 </aside>
                 
-                <main className="resume-main">
+                <div className="resume-main">
                     <section className="resume-section">
                         <h2 className="resume-section-title">Academic History</h2>
                         <div className="entry">
@@ -117,7 +117,7 @@ const ResumePage = () => {
                             </ul>
                         </div>
                     </section>
-                </main>
+                </div>
             </div>
         </div>
     );

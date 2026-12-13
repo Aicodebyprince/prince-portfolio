@@ -8,7 +8,7 @@ import './circular-carousel.css';
 type CarouselItem = {
   id: string;
   label: string;
-  icon: React.ReactElement;
+  icon: React.ReactElement<{ className?: string }>;
 };
 
 type CircularCarouselProps = {
@@ -48,18 +48,21 @@ const CircularCarousel = ({ items, activeId, onItemClick }: CircularCarouselProp
           const y = radius * -Math.cos((angle * Math.PI) / 180);
           
           return (
-            <div
+            <button
+              type="button"
               key={item.id}
+              aria-label={item.label}
+              aria-pressed={item.id === activeId}
               className={cn('carousel-item', { 'active': item.id === activeId })}
               style={{
                 transform: `translate(${x}px, ${y}px) rotate(${-rotation}deg)`
               }}
               onClick={() => handleItemClick(item.id, index)}
             >
-              <div className="item-icon">
+              <div className="item-icon" aria-hidden="true">
                 {React.cloneElement(item.icon, { className: 'w-5 h-5' })}
               </div>
-            </div>
+            </button>
           );
         })}
       </div>

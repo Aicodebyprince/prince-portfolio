@@ -77,40 +77,34 @@ const ProjectsContent: React.FC<{ isVisible?: boolean; onExploreClick: () => voi
                             {/* Card footer — primary CTA + secondary ghost links */}
                             <div className="project-card-footer">
                                 {project.slug && (
-                                    <Link href={`/project/${project.slug}`} passHref className="w-full">
-                                        <Button className="w-full btn-solve">
-                                            View Case Study <ArrowRight className="w-4 h-4 ml-1" />
-                                        </Button>
-                                    </Link>
+                                    <Button asChild className="w-full btn-solve">
+                                        <Link href={`/project/${project.slug}`} aria-label={`View case study: ${project.title}`}>
+                                            View Case Study <ArrowRight className="w-4 h-4 ml-1" aria-hidden="true" />
+                                        </Link>
+                                    </Button>
                                 )}
                                 <div className="project-card-links">
-                                    <a
-                                        href={project.githubUrl}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="flex-1"
-                                    >
+                                    {project.githubUrl?.startsWith('http') && (
                                         <Button
+                                            asChild
                                             variant="outline"
-                                            className="w-full text-xs text-gray-400 border-white/10 hover:bg-white/5 hover:text-white hover:border-white/20"
+                                            className="flex-1 text-xs text-gray-400 border-white/10 hover:bg-white/5 hover:text-white hover:border-white/20"
                                         >
-                                            GitHub <ExternalLink className="w-3 h-3 ml-1" />
+                                            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`GitHub repository for ${project.title}`}>
+                                                GitHub <ExternalLink className="w-3 h-3 ml-1" aria-hidden="true" />
+                                            </a>
                                         </Button>
-                                    </a>
-                                    {project.liveUrl && (
-                                        <a
-                                            href={project.liveUrl}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="flex-1"
+                                    )}
+                                    {project.liveUrl?.startsWith('http') && (
+                                        <Button
+                                            asChild
+                                            variant="outline"
+                                            className="flex-1 text-xs text-gray-400 border-white/10 hover:bg-white/5 hover:text-white hover:border-white/20"
                                         >
-                                            <Button
-                                                variant="outline"
-                                                className="w-full text-xs text-gray-400 border-white/10 hover:bg-white/5 hover:text-white hover:border-white/20"
-                                            >
+                                            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Live demo of ${project.title}`}>
                                                 Live Demo
-                                            </Button>
-                                        </a>
+                                            </a>
+                                        </Button>
                                     )}
                                 </div>
                             </div>

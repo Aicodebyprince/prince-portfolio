@@ -1,5 +1,5 @@
 {
-  "name": "nextn",
+  "name": "prince-portfolio",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -7,7 +7,7 @@
     "dev:turbo": "next dev --turbopack -p 9002",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -35,16 +35,11 @@
     "@radix-ui/react-tooltip": "^1.1.8",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "date-fns": "^3.6.0",
-    "dotenv": "^16.5.0",
     "embla-carousel-autoplay": "^8.1.5",
     "embla-carousel-react": "^8.6.0",
-    "firebase": "^10.12.2",
     "framer-motion": "^11.2.10",
     "lucide-react": "^0.475.0",
     "next": "15.3.8",
-    "patch-package": "^8.0.0",
-    "postprocessing": "^6.35.4",
     "react": "^19.2.6",
     "react-day-picker": "^8.10.1",
     "react-dom": "^19.2.6",
@@ -53,16 +48,20 @@
     "resend": "^6.12.4",
     "tailwind-merge": "^3.0.1",
     "tailwindcss-animate": "^1.0.7",
-    "three": "^0.165.0",
     "zod": "^3.24.2"
   },
   "devDependencies": {
     "@types/node": "^20",
     "@types/react": "^19.2.15",
     "@types/react-dom": "^19.2.3",
-    "@types/three": "^0.165.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.3.8",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"
+  },
+  "description": "Portfolio of Prince Sherathiya — software engineer and founder of WebTurnerAI. Backend systems, workflow automation, operational dashboards and practical AI tools.",
+  "engines": {
+    "node": ">=18.18"
   }
 }

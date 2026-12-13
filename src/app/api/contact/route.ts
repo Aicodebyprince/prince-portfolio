@@ -1,8 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
-// Only initialize Resend server-side — API key never exposed to client
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Only initialize Resend server-side — API key never exposed to client.
+// Created lazily so a missing key returns a clear 503 instead of
+// failing obscurely at send time.
+function getResend(): Resend | null {
+  const apiKey = process.env.RESEND_API_KEY;
+  return apiKey ? new Resend(apiKey) : null;
+}
+
+const PROJECT_TYPES = new Set([
+  'backend-system',
+  'workflow-automation',
+  'dashboard',
+  'ai-tool',
+  'website',
+  'other',
+]);
+
+const MAX_LENGTHS = { name: 100, email: 254, message: 5000 } as const;
 
 // Simple rate limiting (in-memory, per-process — good enough for Vercel serverless)
 const rateMap = new Map<string, { count: number; resetAt: number }>();
@@ -19,6 +35,12 @@ function getClientIp(req: NextRequest): string {
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
+  // Opportunistically prune expired entries so the map cannot grow forever.
+  if (rateMap.size > 1000) {
+    for (const [key, value] of rateMap) {
+      if (now > value.resetAt) rateMap.delete(key);
+    }
+  }
   const entry = rateMap.get(ip);
 
   if (!entry || now > entry.resetAt) {
@@ -32,9 +54,19 @@ function isRateLimited(ip: string): boolean {
   return false;
 }
 
-// Sanitize string — strip HTML tags to prevent injection
-function sanitize(value: string): string {
-  return value.replace(/<[^>]*>/g, '').trim().slice(0, 2000);
+// Strip HTML tags and cap length for plain-text fields.
+function sanitize(value: string, maxLength: number): string {
+  return value.replace(/<[^>]*>/g, '').trim().slice(0, maxLength);
+}
+
+// Escape user input before interpolating it into the HTML email body.
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 export async function POST(req: NextRequest) {
@@ -49,7 +81,16 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const body = await req.json();
+    if (!req.headers.get('content-type')?.includes('application/json')) {
+      return NextResponse.json({ error: 'Expected a JSON request.' }, { status: 415 });
+    }
+
+    let body: Record<string, unknown>;
+    try {
+      body = await req.json();
+    } catch {
+      return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 });
+    }
 
     // Honeypot check — bots fill hidden fields
     if (body._hp && String(body._hp).trim() !== '') {
@@ -57,10 +98,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: true });
     }
 
-    const name = sanitize(String(body.name || ''));
-    const email = sanitize(String(body.email || ''));
-    const projectType = sanitize(String(body.projectType || ''));
-    const message = sanitize(String(body.message || ''));
+    const name = sanitize(String(body.name || ''), MAX_LENGTHS.name);
+    const email = sanitize(String(body.email || ''), MAX_LENGTHS.email);
+    const projectType = sanitize(String(body.projectType || ''), 50);
+    const message = sanitize(String(body.message || ''), MAX_LENGTHS.message);
 
     // Basic server-side validation
     if (!name || name.length < 2) {
@@ -72,12 +113,21 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'A valid email address is required.' }, { status: 400 });
     }
 
-    if (!projectType) {
-      return NextResponse.json({ error: 'Project type is required.' }, { status: 400 });
+    if (!PROJECT_TYPES.has(projectType)) {
+      return NextResponse.json({ error: 'Please select a valid project type.' }, { status: 400 });
     }
 
     if (!message || message.length < 10) {
       return NextResponse.json({ error: 'A message of at least 10 characters is required.' }, { status: 400 });
+    }
+
+    const resend = getResend();
+    if (!resend) {
+      console.error('RESEND_API_KEY is not configured.');
+      return NextResponse.json(
+        { error: 'Contact form is not configured yet. Please email directly instead.' },
+        { status: 503 }
+      );
     }
 
     const toEmail = process.env.CONTACT_TO_EMAIL || 'princesher321@gmail.com';
@@ -98,7 +148,7 @@ export async function POST(req: NextRequest) {
       from: fromEmail,
       to: toEmail,
       replyTo: email,
-      subject: `New contact from ${name} — ${projectLabel}`,
+      subject: `New contact from ${name.replace(/[\r\n]+/g, ' ')} — ${projectLabel}`,
       html: `
         <!DOCTYPE html>
         <html lang="en">
@@ -125,13 +175,13 @@ export async function POST(req: NextRequest) {
                 <tr>
                   <td style="padding:12px 14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px 8px 0 0;">
                     <span style="display:block;color:#a8b1bd;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px;">From</span>
-                    <span style="color:#f7fafc;font-size:15px;font-weight:600;">${name}</span>
+                    <span style="color:#f7fafc;font-size:15px;font-weight:600;">${escapeHtml(name)}</span>
                   </td>
                 </tr>
                 <tr>
                   <td style="padding:12px 14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-top:none;">
                     <span style="display:block;color:#a8b1bd;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px;">Email</span>
-                    <a href="mailto:${email}" style="color:#39d7c5;font-size:14px;text-decoration:none;">${email}</a>
+                    <a href="mailto:${encodeURIComponent(email)}" style="color:#39d7c5;font-size:14px;text-decoration:none;">${escapeHtml(email)}</a>
                   </td>
                 </tr>
                 <tr>
@@ -143,17 +193,17 @@ export async function POST(req: NextRequest) {
                 <tr>
                   <td style="padding:12px 14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-top:none;border-radius:0 0 8px 8px;">
                     <span style="display:block;color:#a8b1bd;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;">Message</span>
-                    <p style="margin:0;color:#ebf1f7;font-size:14px;line-height:1.7;white-space:pre-wrap;">${message}</p>
+                    <p style="margin:0;color:#ebf1f7;font-size:14px;line-height:1.7;white-space:pre-wrap;">${escapeHtml(message)}</p>
                   </td>
                 </tr>
               </table>
 
-              <a href="mailto:${email}" style="display:inline-block;padding:12px 24px;background:linear-gradient(135deg,#d8a24d,#f1c06f);color:#070707;font-size:14px;font-weight:700;border-radius:10px;text-decoration:none;">
-                Reply to ${name}
+              <a href="mailto:${encodeURIComponent(email)}" style="display:inline-block;padding:12px 24px;background:linear-gradient(135deg,#d8a24d,#f1c06f);color:#070707;font-size:14px;font-weight:700;border-radius:10px;text-decoration:none;">
+                Reply to ${escapeHtml(name)}
               </a>
             </div>
             <div style="padding:18px 36px;border-top:1px solid rgba(255,255,255,0.06);">
-              <p style="margin:0;color:rgba(168,177,189,0.6);font-size:11px;">This email was sent from the contact form on your portfolio — princesherathiya.com</p>
+              <p style="margin:0;color:rgba(168,177,189,0.6);font-size:11px;">This email was sent from the contact form on your portfolio — princebuilds.vercel.app</p>
             </div>
           </div>
         </body>

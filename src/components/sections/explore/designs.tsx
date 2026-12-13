@@ -12,7 +12,7 @@ const DesignSection = () => {
        <div className="text-center mb-12 md:mb-16">
           <h1 className="text-4xl md:text-5xl font-bold tracking-tighter mb-4">Design Templates</h1>
           <p className="text-base md:text-lg text-gray-400 max-w-2xl mx-auto">
-              A collection of UI/UX templates I've designed in Figma.
+              A collection of UI/UX templates I&apos;ve designed in Figma.
           </p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
